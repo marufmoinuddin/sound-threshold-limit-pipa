@@ -1,11 +1,15 @@
 [Unit]
-Description=Pin Xiaomi Pad 6 speaker amp gain ceiling
+Description=Xiaomi Pad 6 speaker amps: fixed -10 dB gain ceiling
+# AW88261 "PCM Playback Volume-chN": 0 = full gain, 8 steps = 1 dB (measured), 80 = -10 dB. Crackle came from the amp INPUT level, not the amp gain (see the graph file).
 Before=pipewire.service wireplumber.service
 
 [Service]
 Type=oneshot
-ExecStart=%h/.local/bin/pipa-amp-ceiling
 RemainAfterExit=yes
+ExecStart=/usr/bin/amixer -c X6 -q cset name='PCM Playback Volume-ch0' 80
+ExecStart=/usr/bin/amixer -c X6 -q cset name='PCM Playback Volume-ch1' 80
+ExecStart=/usr/bin/amixer -c X6 -q cset name='PCM Playback Volume-ch2' 80
+ExecStart=/usr/bin/amixer -c X6 -q cset name='PCM Playback Volume-ch3' 80
 
 [Install]
 WantedBy=default.target
