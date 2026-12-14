@@ -1,0 +1,11 @@
+[Unit]
+Description=Pin Xiaomi Pad 6 speaker amp gain ceiling
+Before=pipewire.service wireplumber.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/pipa-amp-ceiling
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
